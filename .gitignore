@@ -1,0 +1,6 @@
+node_modules
+.superpower/
+*.log
+desktop/dist/
+
+.made-by-make-public

@@ -1,0 +1,23 @@
+{
+  "title": "Slack",
+  "for": "Where you talk to the team: asks, questions as buttons, approvals, the daily update.",
+  "kind": "slack",
+  "page": "https://api.slack.com/apps?new_app=1",
+  "tick": "Create New App, From a manifest, paste slack-app-manifest.yaml, then Install to Workspace.",
+  "keys": [
+    {
+      "name": "SLACK_BOT_TOKEN",
+      "ask": "the Bot User OAuth Token (OAuth & Permissions; it starts with xoxb-)"
+    },
+    {
+      "name": "SLACK_APP_TOKEN",
+      "ask": "an App-Level Token with connections:write (Basic Information, App-Level Tokens; it starts with xapp-)"
+    }
+  ],
+  "check": "Slack takes the bot key with every permission the team needs, and the app key opens the live connection.",
+  "stats": {
+    "counted": {
+      "unit": "calls"
+    }
+  }
+}

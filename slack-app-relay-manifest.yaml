@@ -1,0 +1,58 @@
+# The ONE published Superpower Slack app: every customer adds this same app with "Add to Slack"; nobody makes
+# their own. Slack's messages for each workspace go to Superpower's relay (relay/, running at the address below), which
+# passes them to that person's desktop app. Developers can still use their own app instead: slack-app-manifest.yaml.
+#
+# Made once, by the owner: https://api.slack.com/apps -> Create New App -> From a manifest -> pick the workspace ->
+# the YAML tab -> paste this whole file -> Next -> Create. Then "Manage Distribution" -> Activate Public Distribution
+# (a manifest cannot switch that on). docs/relay.md has every click.
+#
+# Permissions, as few as the team needs (relay/slack.ts RELAY_SCOPES; proof/checks/relay.ts fails when the two differ):
+#   chat:write        post in its channel, edit its cards after a button press, send lines only one person sees
+#   chat:write.customize  post as each agent on the team (Max, Ada…) with its own name and picture, from one app (#600)
+#   channels:history  hear messages in public channels it is in
+#   groups:history    hear messages in private channels it is in
+#   im:history        hear direct messages people send it
+#   channels:read     tell whether it is in a public channel, and find its own channel again
+#   groups:read       tell whether it is in a private channel
+#   channels:manage   make #team-superpower and invite the person who added the app (nothing else)
+# No direct-connection mode (Slack keeps that out of its directory): Slack sends to the relay's web addresses instead.
+display_information:
+  name: Superpower
+  description: Your AI team, working in your Slack. Tell it what you're building; it plans, builds and checks the work.
+  background_color: "#6d4aff"
+features:
+  app_home:
+    home_tab_enabled: false
+    messages_tab_enabled: true
+    messages_tab_read_only_enabled: false
+  bot_user:
+    display_name: superpower
+    always_online: true
+oauth_config:
+  redirect_urls:
+    - https://superpower-relay.magic.af/slack/install
+  scopes:
+    bot:
+      - chat:write
+      - chat:write.customize
+      - channels:history
+      - groups:history
+      - im:history
+      - channels:read
+      - groups:read
+      - channels:manage
+settings:
+  event_subscriptions:
+    request_url: https://superpower-relay.magic.af/slack/events
+    bot_events:
+      - message.channels
+      - message.groups
+      - message.im
+      - app_uninstalled
+      - tokens_revoked
+  interactivity:
+    is_enabled: true
+    request_url: https://superpower-relay.magic.af/slack/interactive
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

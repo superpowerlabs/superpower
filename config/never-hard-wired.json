@@ -1,0 +1,4 @@
+{
+  "why": "Words no file outside config/ may contain, because they belong to one install. The nothing-hard-wired guard (proof/guards/hard-wired.mjs) reads this list; config/ is the one place allowed to name them.",
+  "accountNames": ["example-account", "example-person"]
+}

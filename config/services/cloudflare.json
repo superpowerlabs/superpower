@@ -1,0 +1,29 @@
+{
+  "title": "Cloudflare",
+  "for": "Domains and the pages in front of your sites: the team can read and change DNS and caching (going live still waits for your go).",
+  "kind": "key",
+  "page": "https://dash.cloudflare.com/profile/api-tokens",
+  "tick": "Create Token, then Custom: Zone, DNS, Edit and Zone, Cache Purge, Purge, for the zones your projects use.",
+  "keys": [
+    {
+      "name": "CLOUDFLARE_API_TOKEN",
+      "ask": "the API token"
+    }
+  ],
+  "api": "https://api.cloudflare.com",
+  "test": {
+    "method": "GET",
+    "url": "{api}/client/v4/user/tokens/verify",
+    "ok": {
+      "field": "result.status",
+      "is": "active"
+    },
+    "say": "result.status"
+  },
+  "check": "Cloudflare's own token check says the token is active.",
+  "stats": {
+    "counted": {
+      "unit": "calls"
+    }
+  }
+}

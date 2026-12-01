@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superpower: your own AI team</title>
+<meta name="description" content="Your own AI team, working in your Slack (or Discord, Telegram, or the app). It runs on your computer and on your own Claude subscription.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://superpower.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Superpower">
+<meta property="og:title" content="Superpower: your own AI team">
+<meta property="og:description" content="Your own AI team, working in your Slack (or Discord, Telegram, or the app). It runs on your computer and on your own Claude subscription.">
+<meta property="og:url" content="https://superpower.io/">
+<meta property="og:image" content="https://superpower.io/icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><img src="icon.png" alt="" width="36" height="36"><span>Superpower</span></a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#cost">Cost</a>
+    <a href="#questions">Questions</a>
+    <a href="#download" class="nav-download">Download</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="tag">Free · uses your own Claude</p>
+      <h1>Everyone gets a team.</h1>
+      <p class="lead"><strong>Your own AI team, working in your Slack (or Discord, Telegram, or the app).</strong> Tell it what you're building. It plans the work, does it, checks it, and asks you before anything risky. Set up in a few minutes. No terminal.</p>
+      <div class="cta">
+        <a class="button primary" href="#download" data-pick>Download</a>
+        <a class="button slack" href="https://superpower-relay.magic.af/add"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#e01e5a" d="M5 15a2 2 0 1 1-2-2h2zm1 0a2 2 0 0 1 4 0v5a2 2 0 0 1-4 0z"/><path fill="#36c5f0" d="M9 5a2 2 0 1 1 2-2v2zm0 1a2 2 0 0 1 0 4H4a2 2 0 0 1 0-4z"/><path fill="#2eb67d" d="M19 9a2 2 0 1 1 2 2h-2zm-1 0a2 2 0 0 1-4 0V4a2 2 0 0 1 4 0z"/><path fill="#ecb22e" d="M15 19a2 2 0 1 1-2 2v-2zm0-1a2 2 0 0 1 0-4h5a2 2 0 0 1 0 4z"/></svg>Add to Slack</a>
+        <span class="button soon">Windows · coming soon</span>
+      </div>
+      <p class="small">Use Slack? Add Superpower now, even before installing the app. Your team's manager says hi in Slack, and the app links itself to it when you open it.</p>
+      <p class="small">Mac (Apple silicon and Intel) and Linux · {{VERSION_LINE}}</p>
+    </div>
+    <ol class="steps" id="how">
+      <li><span class="num">1</span><div><strong>Connect your Claude</strong><span>Your own Claude subscription does the work. You sign in on Claude's own page.</span></div></li>
+      <li><span class="num">2</span><div><strong>Pick where your team talks to you</strong><span>Slack, Discord, Telegram, or right in the app. One tap to add it.</span></div></li>
+      <li><span class="num">3</span><div><strong>Pick a project</strong><span>A GitHub repository or a folder on your computer. Your team says hi and asks what's first.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="band" id="cost">
+    <h2>What it costs</h2>
+    <p>Superpower is free. The work runs on your own Claude subscription. We never sell you model time, and we never see your Claude sign-in.</p>
+  </section>
+
+  <section class="downloads" id="download">
+    <h2>Download</h2>
+    <div class="cards">
+{{DOWNLOADS}}
+      <div class="card soon-card">
+        <h3>Windows</h3>
+        <p class="meta">Coming soon</p>
+      </div>
+    </div>
+    <details class="howto">
+      <summary>After downloading</summary>
+      <p><strong>Mac:</strong> open the downloaded file, drag <em>Superpower</em> into Applications, and open it. The first time, Mac may say it's from an unidentified developer: right-click the app (or Control-click), choose <em>Open</em>, then <em>Open</em> again. You only do this once.</p>
+      <p><strong>Ubuntu and Debian:</strong> double-click the downloaded <em>.deb</em> file. Your computer's app installer opens: press <em>Install</em>, then open <em>Superpower</em> from your apps.</p>
+      <p><strong>Other Linux:</strong> download the AppImage, allow the file to run (right-click it, <em>Properties</em>, <em>Allow running as a program</em>; or type <code>chmod +x Superpower-*.AppImage</code>), then double-click it. On Ubuntu 24.04 and newer, if nothing opens, your computer is missing a small piece most apps of this kind need: install it once with <code>sudo apt install libfuse2t64</code> (on Ubuntu 22.04: <code>sudo apt install libfuse2</code>), then double-click again.</p>
+      <p><strong>Checking the file:</strong> each download's checksum is shown under its button, and all of them are in <a href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a>. On a Mac, <code>shasum -a 256 &lt;file&gt;</code> prints it; on Linux, <code>sha256sum &lt;file&gt;</code>.</p>
+    </details>
+    <p class="dev">Developers: <a href="README.md">run Superpower from source</a> instead. {{GITHUB}}</p>
+  </section>
+
+  <section class="band privacy">
+    <p><strong>Private by design.</strong> Your code, notes and Claude sign-in stay on your computer. Chat messages pass through our small relay to reach your app; it keeps none of them, except messages you send in Slack before your computer is linked, which it holds encrypted until it links (at most 7 days).</p>
+  </section>
+
+  <section class="faq" id="questions">
+    <h2>Questions</h2>
+    <details><summary>Is my data private?</summary><p>Yes. Superpower runs on your own computer. Your code, your notes and your Claude sign-in never leave it. If your team talks to you in Slack, Discord or Telegram, those messages pass through our small relay on their way to your app; the relay doesn't keep them. It keeps only the key that lets your app post in your workspace, encrypted, and deletes it when you remove the app.</p></details>
+    <details><summary>Which chat apps does it work with?</summary><p>Slack, Discord and Telegram, each added in one tap. If you'd rather not use a chat app, your team talks to you right inside the Superpower app.</p></details>
+    <details><summary>What does it cost?</summary><p>Nothing. The work runs on your own Claude subscription, the one you already pay Claude for. We never sell you model time.</p></details>
+    <details><summary>My Mac says the app is from an unidentified developer.</summary><p>That's expected for now: the app isn't signed with Apple yet. Right-click (or Control-click) the app in Applications, choose <em>Open</em>, then <em>Open</em> again. Mac remembers your choice, so you only do this once.</p></details>
+    <details><summary>On Linux, nothing happens when I open it.</summary><p>On Ubuntu or Debian, use the <em>.deb</em> download: double-click it and press <em>Install</em>. The AppImage needs a small piece newer Ubuntu (24.04 and later) leaves out: install it once with <code>sudo apt install libfuse2t64</code> (Ubuntu 22.04: <code>sudo apt install libfuse2</code>) and open the app again.</p></details>
+    <details><summary>Do I need to know how to code?</summary><p>No. You tell your team what you want in plain words, and it asks you before anything risky. Developers can also <a href="README.md">run it from source</a>.</p></details>
+  </section>
+</main>
+
+<footer>
+  <span>Superpower · {{VERSION_LINE}}</span>
+  <span>{{GITHUB_SHORT}}</span>
+</footer>
+<script>
+  /* point "Download" at this computer's file when it can tell which one that is */
+  (function () {
+    var ua = navigator.userAgent, pick = null;
+    if (/iPhone|iPad|iPod|Android/.test(ua)) pick = null; /* a phone: the button scrolls to every download */
+    else if (/Mac OS X|Macintosh/.test(ua)) pick = "mac-arm64";
+    else if (/Linux/.test(ua) && !/Android/.test(ua)) pick = "linux-deb";
+    var card = pick && document.querySelector('[data-file="' + pick + '"]');
+    var b = document.querySelector("[data-pick]");
+    if (card && b) { b.href = card.querySelector("a").getAttribute("href"); b.textContent = pick === "linux-deb" ? "Download for Linux" : "Download for Mac"; }
+  })();
+</script>
+</body>
+</html>

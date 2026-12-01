@@ -1,0 +1,29 @@
+{
+  "title": "DigitalOcean",
+  "for": "Hosting: the team can see and deploy your apps and servers there (deploying still waits for your go).",
+  "kind": "key",
+  "page": "https://cloud.digitalocean.com/account/api/tokens/new",
+  "tick": "Full Access, or Custom Scopes with account read plus what your projects deploy (app, droplet).",
+  "keys": [
+    {
+      "name": "DIGITALOCEAN_TOKEN",
+      "ask": "the personal access token (it starts with dop_v1_)"
+    }
+  ],
+  "api": "https://api.digitalocean.com",
+  "test": {
+    "method": "GET",
+    "url": "{api}/v2/account",
+    "say": "account.status"
+  },
+  "check": "Reads your DigitalOcean account.",
+  "stats": {
+    "read": {
+      "url": "{api}/v2/customers/my/balance",
+      "used": "month_to_date_usage",
+      "per": "month",
+      "unit": "USD",
+      "isCost": true
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Claude Code",
+  "for": "Your own Claude subscription: the team's agents do their work with it. Nothing is bought.",
+  "kind": "sign-in",
+  "engine": "claude-code",
+  "page": "https://claude.ai/login",
+  "tick": "Sign in with the Claude account whose subscription the team should use."
+}

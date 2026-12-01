@@ -1,0 +1,34 @@
+{
+  "title": "Helius",
+  "for": "A project's Solana data (only asked for when a project lists it).",
+  "kind": "key",
+  "page": "https://dashboard.helius.dev/api-keys",
+  "tick": "Any plan's key; copy the API key.",
+  "keys": [
+    {
+      "name": "HELIUS_API_KEY",
+      "ask": "the API key"
+    }
+  ],
+  "api": "https://mainnet.helius-rpc.com",
+  "test": {
+    "method": "POST",
+    "url": "{api}/?api-key={key}",
+    "auth": "none",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "getHealth"
+    },
+    "ok": {
+      "field": "result",
+      "is": "ok"
+    }
+  },
+  "check": "Asks the Solana node whether it is healthy, with the key.",
+  "stats": {
+    "counted": {
+      "unit": "credits"
+    }
+  }
+}

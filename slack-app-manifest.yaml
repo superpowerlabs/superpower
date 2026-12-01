@@ -1,0 +1,44 @@
+# Superpower's Slack app. Paste this whole file at https://api.slack.com/apps -> Create New App ->
+# From a manifest -> your workspace -> the YAML tab. docs/setup.md step 3 walks through it.
+#
+# It asks for exactly what Superpower's Slack front uses (fronts/slack.ts SLACK_NEEDS; proof/checks/doctor.ts fails
+# when the two differ):
+#   chat:write        post in its channel, edit its cards after a button press, and send lines only you see
+#   chat:write.customize  post as each agent on the team (Max, Ada…) with its own name and picture, from one app (#600)
+#   channels:history  hear messages in public channels it is in
+#   groups:history    hear messages in private channels it is in
+#   im:history        hear direct messages people send it
+#   channels:read     tell whether it is in a public channel (superpower doctor asks)
+#   groups:read       tell whether it is in a private channel (superpower doctor asks)
+# Socket Mode is on, so Superpower needs no public web address: it connects out to Slack with the app key
+# (an App-Level Token with connections:write, made by hand: step 4). Buttons go over the same connection.
+# You may change the app's name and description below; leave the rest as it is.
+display_information:
+  name: Superpower
+  description: Your agent team. Write a task in its channel; it answers in the thread.
+  background_color: "#1f2937"
+features:
+  bot_user:
+    display_name: superpower
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+      - chat:write.customize
+      - channels:history
+      - groups:history
+      - im:history
+      - channels:read
+      - groups:read
+settings:
+  event_subscriptions:
+    bot_events:
+      - message.channels
+      - message.groups
+      - message.im
+  interactivity:
+    is_enabled: true
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

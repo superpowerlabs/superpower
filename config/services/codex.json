@@ -1,0 +1,8 @@
+{
+  "title": "Codex",
+  "for": "Your own ChatGPT subscription, when the team runs on Codex instead of Claude Code.",
+  "kind": "sign-in",
+  "engine": "codex",
+  "page": "https://chatgpt.com/auth/login",
+  "tick": "Sign in with the ChatGPT account whose subscription the team should use."
+}

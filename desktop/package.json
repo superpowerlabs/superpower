@@ -1,0 +1,119 @@
+{
+  "name": "superpower-desktop",
+  "productName": "Superpower",
+  "version": "0.1.3",
+  "private": true,
+  "description": "Superpower: your own AI team, set up in three screens.",
+  "main": "main.ts",
+  "type": "module",
+  "devDependencies": {
+    "@types/qrcode": "^1.5.6",
+    "electron": "45.5.0",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "1.63"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "qrcode": "^1.5.4"
+  },
+  "scripts": {
+    "start": "electron .",
+    "walkthrough": "node scripts/walkthrough.ts",
+    "build:linux": "electron-builder --linux AppImage deb",
+    "build:mac": "sh scripts/build-mac.sh dist",
+    "build:win": "electron-builder --win zip --x64"
+  },
+  "build": {
+    "appId": "app.superpower.desktop",
+    "productName": "Superpower",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.ts",
+      "core-link.ts",
+      "only-copy.ts",
+      "updates.ts",
+      "preload.cjs",
+      "ui/**",
+      "assets/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "..",
+        "to": "superpower",
+        "filter": [
+          "package.json",
+          "core/**",
+          "common/**",
+          "config/**",
+          "board/**",
+          "workers/**",
+          "fronts/**",
+          "memory/**",
+          "learn/**",
+          "proof/**",
+          "bin/**",
+          "skills/**",
+          "slack-app-manifest.yaml",
+          "!**/node_modules/**",
+          "!proof/baseline/**"
+        ]
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development",
+      "icon": "assets/icon.png",
+      "executableName": "superpower"
+    },
+    "mac": {
+      "target": [
+        "zip"
+      ],
+      "category": "public.app-category.developer-tools",
+      "icon": "assets/icon.png",
+      "identity": null,
+      "hardenedRuntime": false
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://superpower.io/downloads"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Superpower-Setup-${version}.${ext}"
+    },
+    "deb": {
+      "synopsis": "Your own AI team, working in your Slack",
+      "category": "Development",
+      "artifactName": "Superpower-${version}-linux-amd64.${ext}"
+    }
+  },
+  "author": {
+    "name": "Superpower",
+    "email": "agent@superpower.io"
+  },
+  "homepage": "https://superpower.io",
+  "desktopName": "superpower.desktop"
+}

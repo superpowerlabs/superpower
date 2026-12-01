@@ -1,0 +1,41 @@
+{
+  "title": "GitHub",
+  "for": "The team's work copies, branches and pull requests on your repositories.",
+  "kind": "key",
+  "page": "https://github.com/settings/tokens/new?description=Superpower&scopes=repo,workflow",
+  "tick": "repo and workflow (a classic token). A fine-grained one works too: Contents and Pull requests, read and write.",
+  "keys": [
+    {
+      "name": "GITHUB_TOKEN",
+      "ask": "the token (it starts with ghp_ or github_pat_)"
+    }
+  ],
+  "fromProgram": [
+    "gh",
+    "auth",
+    "token"
+  ],
+  "api": "https://api.github.com",
+  "test": {
+    "method": "GET",
+    "url": "{api}/user",
+    "say": "login",
+    "scopes": {
+      "header": "x-oauth-scopes",
+      "need": [
+        "repo"
+      ]
+    },
+    "endsHeader": "github-authentication-token-expiration"
+  },
+  "check": "Reads your own GitHub account (who the key belongs to) and that the key carries repo.",
+  "stats": {
+    "read": {
+      "url": "{api}/rate_limit",
+      "used": "rate.used",
+      "limit": "rate.limit",
+      "per": "hour",
+      "unit": "requests"
+    }
+  }
+}

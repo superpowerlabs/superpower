@@ -1,0 +1,60 @@
+{
+  "about": "am's lists (src/swarm/model.ts), saved by node proof/guards/am-drift.mjs --write, for clones without am",
+  "lists": {
+    "statuses": [
+      "open",
+      "plan",
+      "in_progress",
+      "blocked",
+      "review",
+      "done",
+      "cancelled"
+    ],
+    "note kinds": [
+      "context",
+      "decision",
+      "plan",
+      "acceptance",
+      "finding",
+      "checkpoint",
+      "answer",
+      "feedback",
+      "progress"
+    ],
+    "blocked-on kinds": [
+      "question",
+      "dependency",
+      "quota",
+      "approval",
+      "budget",
+      "stalled",
+      "wake",
+      "stuck"
+    ],
+    "activity kinds": [
+      "reading",
+      "editing",
+      "writing",
+      "running",
+      "searching",
+      "listing",
+      "searching-web",
+      "fetching",
+      "delegating",
+      "planning",
+      "noting",
+      "asking",
+      "reporting",
+      "other"
+    ],
+    "automatic notes": [
+      "reported",
+      "reported-not-finished",
+      "plan-approved",
+      "queued-run",
+      "run-error",
+      "memory-guard",
+      "checklist"
+    ]
+  }
+}

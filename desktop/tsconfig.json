@@ -1,0 +1,7 @@
+{
+  "//": " The desktop app's own type check, with Electron's types: run it after npm ci in desktop/ (npm run typecheck:desktop). The repo's root check covers the files that need no outside package, so it passes on a fresh copy.",
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "types": ["node"] },
+  "include": ["."],
+  "exclude": ["node_modules", "dist"]
+}

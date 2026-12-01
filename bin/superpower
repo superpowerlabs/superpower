@@ -1,0 +1,3 @@
+#!/usr/bin/env node
+// The one command: `superpower init | start | status`. Node runs the TypeScript start file directly (no build step).
+import("./superpower.ts").then((m) => m.main(process.argv.slice(2))).then((code) => { process.exitCode = code; });

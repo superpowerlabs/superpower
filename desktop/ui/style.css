@@ -1,0 +1,134 @@
+/* Superpower's desktop window. The look is the mockup (research/superpower/onboarding-v2/src/screens.mjs), carried over as-is. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#16131f;background:#fff;-webkit-font-smoothing:antialiased;user-select:none;overflow:hidden}
+button{font:inherit;border:0;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+input{font:inherit}
+.app{height:100%;display:flex}
+.side{width:260px;background:#f8f7fc;border-right:1px solid #eeebf5;padding:28px 22px;display:flex;flex-direction:column;gap:6px;flex:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:18px;margin-bottom:22px}
+.logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#6d4aff,#b04aff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;flex:none}
+.st{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;font-size:15px;color:#6b6680}
+.st .n{width:26px;height:26px;border-radius:50%;border:2px solid #d8d3e6;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#8a84a0;flex:none}
+.st.now{background:#efeaff;color:#16131f;font-weight:650}.st.now .n{border-color:#6d4aff;background:#6d4aff;color:#fff}
+.st.done{color:#16131f}.st.done .n{border-color:#1f9d5c;background:#1f9d5c;color:#fff}
+.side .foot{margin-top:auto;font-size:12.5px;color:#8a84a0;line-height:1.5}
+.main{flex:1;padding:56px 64px;display:flex;flex-direction:column;gap:20px;overflow:auto}
+.kicker{font-size:13px;color:#6d4aff;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.01em}
+.lead{font-size:17px;color:#4d475f;line-height:1.5;max-width:600px}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#6d4aff;color:#fff;border-radius:14px;padding:16px 26px;font-weight:700;font-size:17px;box-shadow:0 8px 20px rgba(109,74,255,.28)}
+.big:hover:not(:disabled){filter:brightness(1.07)}
+.big.dark{background:#16131f;box-shadow:none}
+.ghost{display:inline-flex;align-items:center;gap:8px;background:#f1eff6;color:#16131f;border-radius:12px;padding:12px 18px;font-weight:650;font-size:15px}
+.card{border:1.5px solid #e6e2ef;border-radius:16px;padding:18px 20px;display:flex;gap:16px;align-items:center;background:#fff;text-align:left;color:inherit;width:100%}
+button.card:hover{border-color:#cfc6f5}
+.card.pick{border-color:#6d4aff;box-shadow:0 0 0 4px #ece6ff}
+.card.ok{background:#f3fbf6;border-color:#bfe8d1}
+.card.warn{background:#fff8ef;border-color:#f6d3a2;align-items:flex-start;padding:22px}
+.ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;color:#fff;font-weight:800}
+.t{font-weight:680;font-size:16.5px}.s{color:#6b6680;font-size:14px;margin-top:3px;line-height:1.4}
+.grow{flex:1}.row{display:flex;gap:14px;align-items:center}.col{display:flex;flex-direction:column;gap:12px}
+.tick{color:#1f9d5c;font-weight:750;font-size:14.5px;white-space:nowrap}
+.pill{font-size:12.5px;font-weight:700;color:#6d4aff;background:#efeaff;border-radius:999px;padding:4px 10px}
+.small{font-size:13.5px;color:#6b6680;line-height:1.5}
+.note{font-size:14px;color:#4d475f;background:#f7f6fb;border-radius:12px;padding:14px 16px;line-height:1.5;display:flex;align-items:center;gap:10px}
+.input{border:1.5px solid #e6e2ef;border-radius:12px;padding:14px 16px;font-size:17px;outline:none;width:100%;color:#16131f}
+.input:focus{border-color:#6d4aff;box-shadow:0 0 0 4px #ece6ff}
+.spinner{width:16px;height:16px;border-radius:50%;border:2.5px solid #d9d2ff;border-top-color:#6d4aff;display:inline-block;flex:none;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:26px;font-weight:750;letter-spacing:.12em;color:#16131f}
+.welcome{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;background:radial-gradient(circle at 50% 30%,#f3efff,#fff 65%)}
+.welcome .logo{width:84px;height:84px;border-radius:24px;font-size:44px}
+.list{display:flex;flex-direction:column;gap:8px;max-height:210px;overflow:auto}
+.list .card{padding:12px 16px}
+.practice{position:fixed;right:10px;bottom:8px;font-size:11px;color:#a49fb6}
+/* "Where should your team talk to you?": six tiles, one look; each platform's own logo, whole and unchanged. */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{position:relative;border:1.5px solid #e6e2ef;border-radius:18px;background:#fff;height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#16131f}
+.tile:hover{border-color:#cfc6f5}
+.tile .nm{font-weight:680;font-size:15.5px}
+.tile.pick{border-color:#6d4aff;box-shadow:0 0 0 4px #ece6ff}
+.tile .tag{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;color:#8a84a0;background:#f4f2f8;border-radius:999px;padding:3px 8px}
+.tile .chk{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:#6d4aff;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.panel{border-radius:16px;background:#f7f6fb;padding:18px 20px;display:flex;gap:18px;align-items:center}
+.panel .big{padding:14px 22px;font-size:16px;white-space:nowrap}
+.qr{width:104px;height:104px;flex:none;background:#fff;border-radius:10px;padding:6px;image-rendering:pixelated}
+img.white{filter:brightness(0) invert(1)}
+.pickone{font:inherit;font-size:14.5px;color:#16131f;border:1.5px solid #e6e2ef;border-radius:10px;padding:8px 12px;background:#fff}
+/* Connected services: one line per service, its state, and its one or two buttons. */
+.svc{border:1.5px solid #e6e2ef;border-radius:14px;padding:12px 16px;display:flex;gap:14px;align-items:center;flex:none}
+.state{font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.state.on{color:#1f7a4a;background:#e3f6ec}.state.off{color:#6b6680;background:#f1eff6}.state.bad{color:#9a4a0a;background:#fff1de}
+.btn{background:#f1eff6;border-radius:10px;padding:8px 14px;font-weight:650;font-size:14px;color:#16131f;white-space:nowrap}
+.btn.p{background:#6d4aff;color:#fff}
+.hd{font-size:12.5px;font-weight:750;color:#8a84a0;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+button.st{font:inherit;width:100%;cursor:pointer}
+.svc{flex-wrap:wrap}
+.svc .ask{flex-basis:100%;display:flex;gap:10px;align-items:center;background:#fff8ef;border-radius:10px;padding:10px 12px;margin-top:2px}
+
+/* The team in this window ("In this app"): the conversation, its cards and the box to write in. */
+.chat{flex:1;display:flex;flex-direction:column;min-width:0}
+.chat .top{padding:18px 28px;border-bottom:1px solid #eeebf5;display:flex;align-items:center;gap:12px}
+.chat .top b{font-size:16px}.chat .top .s{margin:0}
+.feed{flex:1;overflow:auto;padding:22px 28px;display:flex;flex-direction:column;gap:18px;user-select:text}
+.msg{display:flex;gap:12px;align-items:flex-start;max-width:680px}
+.msg .av{width:34px;height:34px;border-radius:10px;flex:none;background:linear-gradient(135deg,#6d4aff,#b04aff);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.msg .who{font-size:13px;color:#8a84a0;margin-bottom:4px}.msg .who b{color:#16131f;font-size:14px;margin-right:6px}
+.bubble{font-size:15px;line-height:1.5;color:#16131f;white-space:pre-line;overflow-wrap:anywhere}
+.me{align-self:flex-end;flex-direction:row-reverse}.me .bubble{background:#6d4aff;color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px}
+.cardx{margin-top:8px;border:1.5px solid #cfc6f5;border-radius:14px;padding:14px 16px;background:#faf8ff}
+.cardx.closed{border-color:#e6e2ef;background:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{flex:none;background:#f1eff6;color:#16131f;border-radius:10px;padding:9px 14px;font-weight:650;font-size:14px}
+.btn.main{background:#6d4aff;color:#fff}
+.thread{margin:4px 0 0 46px;padding-left:14px;border-left:2px solid #eeebf5;display:flex;flex-direction:column;gap:14px}
+.link{background:none;color:#6d4aff;font-weight:650;font-size:13px;padding:0;align-self:flex-start}
+.onlyyou{font-size:13px;color:#8a84a0;font-style:italic}
+.box{border-top:1px solid #eeebf5;padding:12px 28px 18px;display:flex;flex-direction:column;gap:8px}
+.box .row{gap:10px}.box .input{font-size:15px;padding:12px 14px}
+.replying{font-size:13px;color:#4d475f;display:flex;gap:8px;align-items:center}
+.side .proj{margin-top:6px;padding:12px;border-radius:12px;background:#fff;border:1px solid #eeebf5;font-size:13.5px;line-height:1.45}
+.dot{width:8px;height:8px;border-radius:50%;background:#1f9d5c;display:inline-block;margin-right:6px}.dot.off{background:#c9c4d6}
+.st.link2{cursor:pointer}
+
+/* The build's version in the corner, and "Superpower couldn't start its setup". */
+.ver{position:fixed;left:22px;bottom:10px;font-size:11.5px;color:#a49fb6;pointer-events:none}
+.errwin{height:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#fff4ef,#fff 65%)}
+.errcard{width:640px;border:1.5px solid #f6c9b8;background:#fff;border-radius:20px;padding:34px 36px;display:flex;flex-direction:column;gap:16px;box-shadow:0 12px 32px rgba(138,42,26,.08)}
+.errcard .path{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#f7f6fb;border-radius:10px;padding:10px 12px;color:#16131f;user-select:text;overflow-wrap:anywhere}
+
+/* The 2-step set-up (research/superpower/trust-fixes/flow3): welcome, Connect your AI, Ready to start. */
+.wel{height:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 20%,#f3efff,#fff 60%)}
+.welc{width:720px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.welc .lg{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,#6d4aff,#b04aff);color:#fff;font-size:38px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.welc h1{font-size:44px}.welc p{font-size:18px;color:#4d475f;line-height:1.5}
+.trio{display:flex;gap:14px;margin-top:10px}
+.trio div{border:1.5px solid #e6e2ef;border-radius:14px;padding:12px 16px;font-size:15px;background:#fff;width:200px;text-align:left}
+.trio b{display:block;color:#6d4aff;font-size:12px;letter-spacing:.06em;margin-bottom:4px}
+.tagx{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:2px;letter-spacing:0}
+.tagx.must{color:#fff;background:#6d4aff}.tagx.def{color:#4d475f;background:#efedf5;margin-left:0}
+.backrow{display:flex;gap:12px;align-items:center;margin-top:auto}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;color:#4d475f;font-weight:650;font-size:15px;padding:12px 6px}
+.st .chg{margin-left:auto;font-size:12px;color:#6d4aff;font-weight:650}
+.chip{font-size:13px;color:#6d4aff;font-weight:700;background:none;padding:6px 8px}
+.ico{width:18px;height:18px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#fff;font-weight:800;flex:none}
+.sum{display:flex;flex-direction:column;gap:8px}
+.sum .r{display:flex;align-items:center;gap:14px;border:1.5px solid #e6e2ef;border-radius:14px;padding:11px 16px;background:#fff;text-align:left;width:100%;color:inherit}
+.sum .r.pick{border-color:#6d4aff;background:#faf8ff}.sum .v{font-size:15px}
+.ibox{border-radius:16px;background:#f7f5fc;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.steps3{display:flex;flex-direction:column;gap:9px}
+.steps3 .li{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:#2b2640;line-height:1.45}
+.steps3 .num{width:24px;height:24px;border-radius:50%;background:#efeaff;color:#6d4aff;font-weight:750;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.steps3 .num.ok{background:#1f9d5c;color:#fff}.steps3 .num.spin{background:none}
+.okcard{display:flex;align-items:center;gap:14px;border:1.5px solid #bfe6cf;background:#f1fbf5;border-radius:16px;padding:16px 18px}
+.field{display:flex;flex-direction:column;gap:4px;border:1.5px solid #e6e2ef;border-radius:14px;padding:8px 16px;background:#fff;flex:none}
+.field .top{display:flex;align-items:center;gap:10px}
+.field .k{font-weight:700;font-size:15px;color:#16131f;width:140px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:none}
+.field .fin,.field .val{flex:1;border:1.5px solid #e6e2ef;border-radius:10px;padding:6px 12px;font-size:15px;color:#16131f;background:#fbfaff}
+.field .hint{font-size:12.5px;color:#7a7590;margin-left:150px}
+.opills{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.opill{border:1.5px solid #e6e2ef;border-radius:999px;padding:5px 12px;font-size:14px;background:#fff;color:#2b2640;display:inline-flex;gap:6px;align-items:center}
+.opill.on{border-color:#6d4aff;background:#f3efff;color:#3d22c9;font-weight:650}
+.opill.add{border-style:dashed;color:#6d4aff}

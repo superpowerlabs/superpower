@@ -1,0 +1,33 @@
+{
+  "name": "superpower",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "An agent team and a second brain for one-person companies: the board, the workers, the fronts, memory, proof and the learning loop.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "superpower": "bin/superpower"
+  },
+  "exports": {
+    "./core": "./core/index.ts",
+    "./common/*": "./common/*.ts"
+  },
+  "scripts": {
+    "test": "npm run check",
+    "check": "node proof/guards/run.mjs && node proof/checks/common.ts && node proof/checks/board-client.ts && node proof/checks/board.ts && node proof/checks/workers.ts && node proof/checks/fronts.ts && node proof/checks/memory.ts && node proof/checks/learn.ts && node proof/checks/config.ts && node proof/checks/door.ts && node proof/checks/doctor.ts && node proof/checks/connect.ts && node proof/checks/onboard-services.ts && node proof/checks/services.ts && node proof/checks/safety.ts && node proof/checks/land.ts && node proof/checks/update.ts && node proof/checks/step11.ts && node proof/checks/relay.ts && node proof/checks/agent-names.ts && node proof/checks/slack-first.ts && node proof/checks/relay-chats.ts && node proof/checks/app-front.ts && node desktop/scripts/check.ts && tsc --noEmit -p tsconfig.json",
+    "guards": "node proof/guards/run.mjs",
+    "faults": "node proof/guards/faults.mjs",
+    "checks": "node proof/checks/common.ts && node proof/checks/board-client.ts && node proof/checks/board.ts && node proof/checks/workers.ts && node proof/checks/fronts.ts && node proof/checks/memory.ts && node proof/checks/learn.ts && node proof/checks/config.ts && node proof/checks/door.ts && node proof/checks/doctor.ts && node proof/checks/connect.ts && node proof/checks/onboard-services.ts && node proof/checks/services.ts && node proof/checks/safety.ts && node proof/checks/land.ts && node proof/checks/update.ts && node proof/checks/step11.ts && node proof/checks/relay.ts && node proof/checks/agent-names.ts && node proof/checks/slack-first.ts && node proof/checks/relay-chats.ts && node proof/checks/app-front.ts && node desktop/scripts/check.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "typecheck:desktop": "tsc --noEmit -p desktop/tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "5.9"
+  },
+  "workspaces": [
+    "desktop"
+  ]
+}

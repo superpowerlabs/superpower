@@ -1,0 +1,30 @@
+{
+  "title": "Alchemy",
+  "for": "A project's chain data (only asked for when a project lists it).",
+  "kind": "key",
+  "page": "https://dashboard.alchemy.com/apps",
+  "tick": "Create an app for the chain your project uses; copy its API key.",
+  "keys": [
+    {
+      "name": "ALCHEMY_API_KEY",
+      "ask": "the app's API key"
+    }
+  ],
+  "api": "https://eth-mainnet.g.alchemy.com",
+  "test": {
+    "method": "POST",
+    "url": "{api}/v2/{key}",
+    "auth": "none",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "eth_blockNumber"
+    }
+  },
+  "stats": {
+    "counted": {
+      "unit": "compute units"
+    }
+  },
+  "check": "Asks the chain for its latest block, with the key."
+}
